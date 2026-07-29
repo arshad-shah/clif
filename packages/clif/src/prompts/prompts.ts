@@ -203,6 +203,7 @@ export interface TextOptions {
 }
 
 export async function text(opts: TextOptions): Promise<string> {
+  requireTTY();
   const { message, placeholder, validate, required = false } = opts;
   const defaultHint = opts.default ? dim(` (${opts.default})`) : "";
   const placeholderHint = placeholder ? dim(placeholder) : "";
@@ -316,6 +317,7 @@ export interface ConfirmOptions {
 }
 
 export async function confirm(opts: ConfirmOptions): Promise<boolean> {
+  requireTTY();
   const { message } = opts;
   const defaultVal = opts.default ?? false;
   const hint = defaultVal ? dim("(Y/n)") : dim("(y/N)");
@@ -656,6 +658,7 @@ export interface NumberOptions {
 }
 
 export async function number(opts: NumberOptions): Promise<number> {
+  requireTTY();
   const { message, min, max, step } = opts;
   const { stdin } = getStdio();
   // Anchor the step grid to `min` if provided so e.g. min:1 step:2 accepts 1,3,5…

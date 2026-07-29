@@ -319,3 +319,54 @@ describe("multiselect", () => {
     expect(out).toMatch(/select at least 1/i);
   });
 });
+
+describe("non-TTY stdin", () => {
+  afterEach(() => __testing.resetStdio());
+
+  it("text rejects with not-a-tty instead of hanging", async () => {
+    const { stdio } = fakeStdio({ isTTY: false });
+    __testing.setStdio(stdio);
+    await expect(text({ message: "name" })).rejects.toMatchObject({
+      name: "PromptError",
+      code: "not-a-tty",
+    });
+  });
+
+  it("confirm rejects with not-a-tty instead of hanging", async () => {
+    const { stdio } = fakeStdio({ isTTY: false });
+    __testing.setStdio(stdio);
+    await expect(confirm({ message: "sure?" })).rejects.toMatchObject({
+      name: "PromptError",
+      code: "not-a-tty",
+    });
+  });
+
+  it("number rejects with not-a-tty instead of hanging", async () => {
+    const { stdio } = fakeStdio({ isTTY: false });
+    __testing.setStdio(stdio);
+    await expect(number({ message: "count" })).rejects.toMatchObject({
+      name: "PromptError",
+      code: "not-a-tty",
+    });
+  });
+
+  it("password, select and multiselect still reject with not-a-tty", async () => {
+    for (const run of [
+      () => password({ message: "pw" }),
+      () => select({ message: "pick", options: [{ label: "a", value: "a" }] }),
+      () => multiselect({ message: "pick", options: [{ label: "a", value: "a" }] }),
+    ]) {
+      const { stdio } = fakeStdio({ isTTY: false });
+      __testing.setStdio(stdio);
+      await expect(run()).rejects.toMatchObject({ code: "not-a-tty" });
+      __testing.resetStdio();
+    }
+  });
+
+  it("writes nothing to stderr when stdin is not a TTY", async () => {
+    const { stdio, chunks } = fakeStdio({ isTTY: false });
+    __testing.setStdio(stdio);
+    await expect(text({ message: "name" })).rejects.toMatchObject({ code: "not-a-tty" });
+    expect(chunks.join("")).toBe("");
+  });
+});
