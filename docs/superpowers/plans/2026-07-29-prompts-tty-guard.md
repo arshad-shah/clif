@@ -183,21 +183,27 @@ Select `@arshad-shah/clif`, choose **patch**, and use this summary:
 Fix text, confirm and number hanging instead of rejecting when stdin is not a TTY. They now throw PromptError with code "not-a-tty", matching password, select and multiselect and the documented contract.
 ```
 
-- [ ] **Step 2: Version the package**
+- [ ] **Step 2: Do NOT version or publish locally**
+
+This repo releases through `.github/workflows/release.yml`: changesets opens a
+"Version Packages" PR on push to `main`, and publishes to npm with OIDC, gated
+on the `npm-publish` GitHub Environment which has **required reviewers**.
+
+Running `changeset version` or `changeset publish` locally bypasses that
+approval gate, and the publish would fail anyway — npm OIDC tokens are minted
+in CI, not on a developer machine.
+
+So this task ends at "changeset committed, PR opened". The version bump and the
+publish are performed by CI after a human merges and approves.
+
+- [ ] **Step 3: Build and confirm the fix survives bundling**
 
 ```bash
-cd /Users/ShahA/Documents/practice/clif && npx changeset version
+cd /Users/ShahA/Documents/practice/clif/packages/clif && npm run build
 ```
 
-Expected: `packages/clif/package.json` version becomes `1.4.1` and a CHANGELOG entry is written.
-
-- [ ] **Step 3: Verify the version and build**
-
-```bash
-cd /Users/ShahA/Documents/practice/clif/packages/clif && node -e "console.log(require('./package.json').version)" && npm run build
-```
-
-Expected: prints `1.4.1`, build succeeds.
+Expected: build succeeds. (The version in `package.json` is still `1.4.0` at
+this point — CI bumps it.)
 
 - [ ] **Step 4: Confirm the fix survives the build**
 
@@ -215,34 +221,55 @@ catch (e) { console.log(e.code === 'not-a-tty' ? 'PASS: ' + e.code : 'FAIL: ' + 
 
 Expected: `PASS: not-a-tty`. This is the exact reproduction that failed on 1.4.0.
 
-- [ ] **Step 5: Commit and push**
+- [ ] **Step 5: Commit the changeset and push the branch**
+
+Commit only the changeset file. Do not use `git add -A` — the repo has a
+git-ignored `.superpowers/` scratch directory, and no other file should change
+in this task.
 
 ```bash
 cd /Users/ShahA/Documents/practice/clif
-git add -A
-git commit -m "chore: version packages for 1.4.1"
-git push origin main
+git add .changeset
+git commit -m "chore: changeset for prompts not-a-tty fix"
+git push -u origin fix/prompts-tty-guard
 ```
 
-- [ ] **Step 6: Publish**
+- [ ] **Step 6: Open the pull request**
 
 ```bash
-cd /Users/ShahA/Documents/practice/clif && npx changeset publish
+cd /Users/ShahA/Documents/practice/clif && gh pr create \
+  --title "fix(prompts): reject with not-a-tty in text, confirm and number" \
+  --body "text, confirm and number rendered their prompt and waited forever when stdin was not a TTY, contradicting the documented contract and hanging CI and \$(...) command substitution.
+
+requireTTY() already existed and was already used by password and the select/multiselect helper; these three never called it. The guard now runs before any write, so a non-TTY call produces no output.
+
+Adds regression tests covering all six prompts plus an assertion that nothing is written to stderr on a non-TTY call.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)"
 ```
 
-If the repo publishes via CI on push instead, skip this step and wait for the release workflow. Check first:
+- [ ] **Step 7: Hand off — the release is not ours to complete**
 
-```bash
-cd /Users/ShahA/Documents/practice/clif && ls .github/workflows/ 2>/dev/null
-```
+`.github/workflows/release.yml` runs changesets on push to `main` and publishes
+with npm OIDC, gated on the `npm-publish` GitHub Environment which has required
+reviewers. The remaining steps need a human:
 
-- [ ] **Step 7: Verify it is live on the registry**
+1. Merge this PR to `main`.
+2. The release workflow opens a "Version Packages" PR bumping clif to `1.4.1`.
+3. Merge that PR and approve the `npm-publish` environment.
+4. CI publishes `1.4.1`.
+
+Report the PR URL and stop. Do not attempt to version or publish locally.
+
+- [ ] **Step 8: Confirm before the k8s CLI plan starts**
 
 ```bash
 npm view @arshad-shah/clif version --registry=https://registry.npmjs.org/
 ```
 
-Expected: `1.4.1`. Do not start the k8s CLI plan until this prints 1.4.1.
+Expected: `1.4.1`. The k8s CLI plan's Global Constraints gate on this. Until it
+prints `1.4.1`, only k8s CLI Tasks 1-3 may proceed — Task 4 onward depends on
+the fixed prompts.
 
 ---
 
