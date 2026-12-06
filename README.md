@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./packages/docs/src/assets/wordmark.svg" alt="clif" width="240">
+  <img src="./brand/wordmark.svg" alt="clif" width="240">
 </p>
 
 # clif
@@ -23,7 +23,6 @@ documentation site.
 | Package                                  | Description                                  |
 | ---------------------------------------- | -------------------------------------------- |
 | [`packages/clif`](./packages/clif)       | The framework itself. Published to npm.      |
-| [`packages/docs`](./packages/docs)       | Starlight-based documentation site.          |
 | [`packages/example`](./packages/example) | End-to-end demo CLI (`kit`) for development. |
 
 ## Quick start
@@ -33,7 +32,6 @@ pnpm install            # install all workspace deps
 pnpm build              # build clif
 pnpm test               # run all clif tests
 pnpm example demo all   # exercise every renderer end-to-end
-pnpm docs:dev           # serve the docs site locally
 ```
 
 ## Development

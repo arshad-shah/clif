@@ -121,7 +121,7 @@ export function demoColors(): void {
   );
 
   section("colors — hyperlink (OSC 8)");
-  process.stdout.write(`${link("clif docs", "https://clif.arshadshah.com")}\n`);
+  process.stdout.write(`${link("clif docs", "https://docs.arshadshah.com/clif/")}\n`);
 }
 
 export function demoBox(): void {

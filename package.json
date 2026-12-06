@@ -7,13 +7,11 @@
     "test": "pnpm --filter @arshad-shah/clif test",
     "test:coverage": "pnpm --filter @arshad-shah/clif test:coverage",
     "typecheck": "pnpm -r typecheck",
-    "docs:dev": "pnpm --filter @arshad-shah/clif-docs dev",
-    "docs:build": "pnpm --filter @arshad-shah/clif-docs build",
     "example": "pnpm --filter @arshad-shah/clif-example start",
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
-    "format": "biome format --write . && prettier --write \"**/*.{md,mdx,yaml,yml,css,astro}\"",
-    "format:check": "biome format . && prettier --check \"**/*.{md,mdx,yaml,yml,css,astro}\"",
+    "format": "biome format --write . && prettier --write \"**/*.{md,mdx,yaml,yml,css}\"",
+    "format:check": "biome format . && prettier --check \"**/*.{md,mdx,yaml,yml,css}\"",
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm format",
     "release": "pnpm build && changeset publish"
@@ -31,7 +29,6 @@
     "@biomejs/biome": "^1.9.4",
     "@changesets/cli": "^2.27.10",
     "@vitest/coverage-v8": "^4.1.6",
-    "prettier": "^3.4.2",
-    "prettier-plugin-astro": "^0.14.1"
+    "prettier": "^3.4.2"
   }
 }

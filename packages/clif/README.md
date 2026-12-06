@@ -55,7 +55,7 @@ cli.run();
 
 ## Documentation
 
-Full docs at **[clif.arshadshah.com](https://clif.arshadshah.com)** — guides
+Full docs at **[docs.arshadshah.com/clif](https://docs.arshadshah.com/clif/)** — guides
 for every component, the prompts API, and the command system.
 
 ## License
