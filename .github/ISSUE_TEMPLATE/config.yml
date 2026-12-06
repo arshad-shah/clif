@@ -6,7 +6,7 @@ contact_links:
       Please report security issues privately through GitHub security
       advisories — do NOT open a public issue.
   - name: Documentation
-    url: https://clif.arshadshah.com
+    url: https://docs.arshadshah.com/clif/
     about: Looking for usage docs? Start here.
   - name: Question / discussion
     url: https://github.com/arshad-shah/clif/discussions

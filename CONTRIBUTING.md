@@ -63,14 +63,13 @@ The wizard asks which packages changed and the bump level
 runs, all queued changesets are rolled into `packages/clif/CHANGELOG.md`.
 
 Skip the changeset only for changes that don't touch `packages/clif/`
-(docs site, example CLI, CI tweaks).
+(example CLI, CI tweaks).
 
 ### 4. Verify before opening the PR
 
 ```bash
 pnpm typecheck                # tsc --noEmit across all packages
 pnpm --filter clif validate   # build + publint + exports smoke + size budget
-pnpm docs:build               # docs site still builds
 ```
 
 CI runs the equivalent on every PR; running locally first is faster.

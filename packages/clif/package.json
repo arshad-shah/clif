@@ -80,7 +80,7 @@
   "bugs": {
     "url": "https://github.com/arshad-shah/clif/issues"
   },
-  "homepage": "https://clif.arshadshah.com",
+  "homepage": "https://docs.arshadshah.com/clif/",
   "publishConfig": {
     "access": "public",
     "provenance": true

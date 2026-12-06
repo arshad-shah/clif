@@ -344,7 +344,7 @@ const BEL = "\x07";
  *
  * @example
  * ```ts
- * console.log(link("clif docs", "https://clif.arshadshah.com"));
+ * console.log(link("clif docs", "https://docs.arshadshah.com/clif/"));
  * ```
  */
 export function link(text: string, url: string): string {

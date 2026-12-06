@@ -25,5 +25,5 @@ Closes #
 - [ ] `pnpm typecheck` passes
 - [ ] A `.changeset/*.md` is included (run `pnpm changeset`) if this
       change touches `packages/clif/`
-- [ ] Docs updated under `packages/docs/` if a public API changed
+- [ ] Docs updated in [arshad-shah/docs](https://github.com/arshad-shah/docs) (`src/content/docs/clif/`) if a public API changed
 - [ ] No new runtime dependencies added (clif is zero-dependency)

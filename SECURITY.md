@@ -46,8 +46,8 @@ In-scope:
 
 Out-of-scope:
 
-- The documentation site (`packages/docs`) and example CLI
-  (`packages/example`) — they're not published and don't run with elevated
+- The example CLI
+  (`packages/example`) — it's not published and doesn't run with elevated
   privileges
 - Issues that require a malicious local machine, malicious dependencies
   installed alongside `clif`, or compromised npm credentials

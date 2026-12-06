@@ -24,5 +24,5 @@ pnpm release            # build then publish to npm
 
 ## What this repo publishes
 
-Only `clif` is published. `clif-docs` and `@clif/example` are listed in
-`config.json` under `ignore`, so they never get versioned or published.
+Only `clif` is published. `@clif/example` is listed in
+`config.json` under `ignore`, so it never gets versioned or published.
