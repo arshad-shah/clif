@@ -1,5 +1,11 @@
 # clif
 
+## 1.4.1
+
+### Patch Changes
+
+- 3be7281: Documentation moved to https://docs.arshadshah.com/clif/. The package `homepage`, the README link and the `link()` example now point there.
+
 ## 1.4.0
 
 ### Minor Changes
